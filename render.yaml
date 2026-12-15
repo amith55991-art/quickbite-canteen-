@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: quickbite-canteen
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --threads 4 --timeout 120 quickbite_diner:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SECRET_KEY
+        generateValue: true
+      - key: STAFF_PASSWORD
+        sync: false
+      - key: DB_PATH
+        value: /var/data/quickbite_diner.db
+      - key: CUSTOM_UPI_ID
+        value: a.huchch@ptyes
+      - key: CUSTOM_QR_IMAGE_URL
+        value: ""
+    disk:
+      name: quickbite-data
+      mountPath: /var/data
+      sizeGB: 1
